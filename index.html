@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Procesos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="top-bar">
+            <div class="brand">
+                <div class="brand-mark">︎</div>
+                <div>
+                    <p class="brand-label">Highdmin</p>
+                    <p class="brand-subtitle">Process Intelligence</p>
+                </div>
+            </div>
+            <nav class="tabs">
+                <button class="tab" data-tab="mine">Mis procesos</button>
+                <button class="tab active" data-tab="entities">Procesos entidades</button>
+            </nav>
+            <div class="user">
+                <div class="user-info">
+                    <p class="user-name">Maxine Keller</p>
+                    <p class="user-role">Ops Manager</p>
+                </div>
+                <div class="user-avatar">MK</div>
+            </div>
+        </header>
+
+        <main>
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>Manage Assigned Processes</h1>
+                        <p class="panel-caption">Supervisa los flujos más críticos y detecta cuellos de botella al instante.</p>
+                    </div>
+                    <div class="actions">
+                        <button class="ghost">Exportar CSV</button>
+                        <button class="primary">Crear proceso</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card accent-purple">
+                        <div class="stat-icon">⧉</div>
+                        <p class="stat-label">Total Assigned</p>
+                        <p class="stat-value" data-stat="total">0</p>
+                    </article>
+                    <article class="stat-card accent-green">
+                        <div class="stat-icon">⧉</div>
+                        <p class="stat-label">Awaiting Validation</p>
+                        <p class="stat-value" data-stat="awaiting">0</p>
+                    </article>
+                    <article class="stat-card accent-blue">
+                        <div class="stat-icon">⧉</div>
+                        <p class="stat-label">Completed</p>
+                        <p class="stat-value" data-stat="completed">0</p>
+                    </article>
+                    <article class="stat-card accent-red">
+                        <div class="stat-icon">⧉</div>
+                        <p class="stat-label">Requires Attention</p>
+                        <p class="stat-value" data-stat="attention">0</p>
+                    </article>
+                </div>
+
+                <div class="table-controls">
+                    <label>Mostrar
+                        <select id="pageSize">
+                            <option value="7" selected>7</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                        </select>
+                        entradas
+                    </label>
+                    <div class="control-group">
+                        <div class="period-filter" role="group" aria-label="Rango de tiempo">
+                            <button class="chip active" data-period="all">All</button>
+                            <button class="chip" data-period="1m">1M</button>
+                            <button class="chip" data-period="6m">6M</button>
+                            <button class="chip" data-period="1y">1Y</button>
+                        </div>
+                        <label class="search-label">
+                            Search by assignee
+                            <input type="search" id="search" placeholder="Buscar..." autocomplete="off">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Requester</th>
+                                <th>Subject</th>
+                                <th>Assignee</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Due Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="processBody"></tbody>
+                    </table>
+                    <footer class="table-footer">
+                        <p id="tableSummary"></p>
+                        <div class="pagination">
+                            <button id="prevPage" disabled>Anterior</button>
+                            <span id="pageLabel">Página 1</span>
+                            <button id="nextPage">Siguiente</button>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p></p>
+            <nav>
+                <a href="#">About</a>
+                <a href="#">Support</a>
+                <a href="#">Contact</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
